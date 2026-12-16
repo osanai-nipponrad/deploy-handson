@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お知らせボード</title>
+  <!-- パスは「./」から始まる相対パスで書く（公開先のURLが変わっても動くように） -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>お知らせボード</h1>
+      <p class="team" id="team-name"></p>
+    </div>
+    <span class="env" id="env-badge"></span>
+  </header>
+
+  <main class="main">
+    <!-- カテゴリ切替タブ -->
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-category="all">すべて</button>
+      <button class="tab" data-category="info">お知らせ</button>
+      <button class="tab" data-category="event">イベント</button>
+      <button class="tab" data-category="system">システム</button>
+    </nav>
+
+    <!-- キーワード検索 -->
+    <input class="search" id="search" type="search" placeholder="キーワードで絞り込み">
+
+    <p class="count" id="count"></p>
+
+    <!-- 一覧（app.js が data.json を読み込んで表示する） -->
+    <ul class="list" id="list"></ul>
+
+    <!-- 読み込みエラー時のメッセージ -->
+    <div class="error" id="error" hidden>
+      <strong>データを読み込めませんでした。</strong>
+      <p>index.html をダブルクリックで開いた場合（アドレスが file:// で始まる場合）、ブラウザの制限でデータを読み込めません。
+        手順書に沿ってローカルサーバを起動し、http://localhost:8000/ で開いてください。</p>
+    </div>
+  </main>
+
+  <!-- 詳細表示 -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true">
+      <p class="dialog-meta" id="detail-meta"></p>
+      <h2 id="detail-title"></h2>
+      <p id="detail-body"></p>
+      <button class="close" id="close">閉じる</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>バージョン <strong id="version"></strong></span>
+    <span>ファイル更新日時 <strong id="updated"></strong></span>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
